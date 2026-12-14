@@ -1,0 +1,29 @@
+{
+  "name": "@pivottabledev/angular",
+  "version": "3.0.0-alpha.1.2",
+  "description": "Angular wrapper for PivotTableDev",
+  "keywords": [
+    "angular",
+    "pivottabledev",
+    "pivot-table",
+    "pivot",
+    "charts",
+    "data-visualization",
+    "client-component"
+  ],
+  "homepage": "https://pivottable.dev/",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": {
+    "name": "PivotTableDev"
+  },
+  "repository": "https://github.com/PivotTableDev/angular",
+  "peerDependencies": {
+    "@angular/common": "^21.1.0",
+    "@angular/core": "^21.1.0",
+    "@pivottabledev/js": "3.0.0-alpha.1.2"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false
+}

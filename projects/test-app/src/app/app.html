@@ -1,0 +1,35 @@
+<h1>Angular PivotTableDev Showcase</h1>
+<h2 id="main">PivotTableDev</h2>
+
+<ptd-button size="sm" (click)="openFieldListMultiTable()">Open Field List</ptd-button>
+<ptd-button size="sm" (click)="setViewType('flat')">Flat view</ptd-button>
+<ptd-button size="sm" (click)="setViewType('pivot')">Pivot view</ptd-button>
+
+<app-toolbar [main]="flex" serviceId="main-grid"></app-toolbar>
+<ngx-ptd-main #flex [state]="stateMain" [options]="optionsPivot" serviceId="main-grid"></ngx-ptd-main>
+
+<h2 id="flat">Flat</h2>
+<ptd-button size="sm" (click)="openFieldListFlat()">Open field list</ptd-button>
+<ptd-button size="sm" (click)="getCellFlat()">Get 1st cell</ptd-button>
+
+<ngx-ptd-toolbar #toolbarFlat [state]="stateFlat"></ngx-ptd-toolbar>
+<ngx-ptd-flat-table #flat [state]="stateFlat"></ngx-ptd-flat-table>
+<ngx-ptd-flat-field-list #fieldListFlat [state]="stateFlat"></ngx-ptd-flat-field-list>
+
+<h2 id="pivot">Pivot</h2>
+<ptd-button size="sm" (click)="openFieldListPivot()">Open field list</ptd-button>
+<ptd-button size="sm" (click)="getCellPivot()">Get 1st cell</ptd-button>
+
+<ngx-ptd-toolbar #toolbarPivot [state]="statePivot"></ngx-ptd-toolbar>
+<ngx-ptd-pivot-table #pivot [state]="statePivot"></ngx-ptd-pivot-table>
+<ngx-ptd-pivot-field-list #fieldListPivot [state]="statePivot"></ngx-ptd-pivot-field-list>
+
+<h2 id="group">Group (shared state)</h2>
+<ngx-ptd-group [state]="stateGroup">
+	<ngx-ptd-pivot-table></ngx-ptd-pivot-table>
+	<ngx-ptd-pivot-field-list></ngx-ptd-pivot-field-list>
+</ngx-ptd-group>
+
+<h2 id="toolkit">Toolkit elements use example</h2>
+<ptd-button size="sm" [disabled]="disabled">Custom Button</ptd-button>
+<fm-selectable-list data-provider="1,2,3"></fm-selectable-list>

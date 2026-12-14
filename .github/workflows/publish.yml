@@ -1,0 +1,125 @@
+name: Publish @pivottabledev/angular to npm
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to publish (used for @pivottabledev/angular and the @pivottabledev/js peer dependency)'
+        required: true
+        type: string
+      tag:
+        description: 'npm dist-tag to publish under'
+        required: true
+        type: choice
+        default: 'latest'
+        options:
+          - latest
+          - next
+          - beta
+      dry_run:
+        description: 'Dry run (do not actually publish to npm)'
+        required: false
+        type: boolean
+        default: false
+      js_version:
+        description: '@pivottabledev/js peer dependency version (defaults to version)'
+        required: false
+        type: string
+        default: ''
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Resolve version and dist-tag
+        id: version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_TAG: ${{ inputs.tag }}
+          INPUT_JS_VERSION: ${{ inputs.js_version }}
+        run: |
+          VERSION="$INPUT_VERSION"
+          DIST_TAG="$INPUT_TAG"
+          echo "value=$VERSION"           >> "$GITHUB_OUTPUT"
+          echo "js_value=${INPUT_JS_VERSION:-$VERSION}" >> "$GITHUB_OUTPUT"
+          echo "dist_tag=$DIST_TAG"       >> "$GITHUB_OUTPUT"
+          echo "tag_flag=--tag $DIST_TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          scope: '@pivottabledev'
+
+      - name: Check if version already exists
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          PKG_NAME=$(node -p "require('./projects/pivottabledev/angular/package.json').name")
+          if npm view "${PKG_NAME}@${VERSION}" version --registry https://registry.npmjs.org 2>/dev/null; then
+            echo "::error::Version ${VERSION} already exists on npm."
+            exit 1
+          fi
+
+      - name: Set package version
+        working-directory: projects/pivottabledev/angular
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+        run: npm version "$VERSION" --no-git-tag-version
+
+      - name: Bump @pivottabledev/js peer dependency
+        working-directory: projects/pivottabledev/angular
+        env:
+          JS_VERSION: ${{ steps.version.outputs.js_value }}
+        run: npm pkg set "peerDependencies.@pivottabledev/js=$JS_VERSION"
+
+      - name: Install dependencies (also pins @pivottabledev/js in root to the published peer)
+        env:
+          JS_VERSION: ${{ steps.version.outputs.js_value }}
+        run: npm install "@pivottabledev/js@$JS_VERSION" --save-exact --no-audit --no-fund
+
+      - name: Build
+        run: npx ng build @pivottabledev/angular
+
+      - name: Copy LICENSE and README to release folder
+        run: |
+          cp LICENSE   dist/pivottabledev/angular/LICENSE
+          cp README.md dist/pivottabledev/angular/README.md
+
+      - name: Show package.json after version bump
+        run: cat dist/pivottabledev/angular/package.json
+
+      - name: Publish package (dry run)
+        if: ${{ inputs.dry_run }}
+        working-directory: dist/pivottabledev/angular
+        run: npm publish ${{ steps.version.outputs.tag_flag }} --dry-run
+
+      - name: Publish package
+        if: ${{ !inputs.dry_run }}
+        working-directory: dist/pivottabledev/angular
+        run: npm publish ${{ steps.version.outputs.tag_flag }}
+
+      - name: Commit and push version bump
+        if: ${{ !inputs.dry_run }}
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/pivottabledev/angular/package.json package.json package-lock.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Release v$VERSION"
+          git push origin "HEAD:${GITHUB_REF#refs/heads/}"
