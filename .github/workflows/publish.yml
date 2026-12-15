@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version to publish (used for @pivottabledev/angular and the @pivottabledev/js peer dependency)'
+        description: 'Version to publish (used for @pivottabledev/angular and the @pivottabledev/js dependency)'
         required: true
         type: string
       tag:
@@ -22,7 +22,7 @@ on:
         type: boolean
         default: false
       js_version:
-        description: '@pivottabledev/js peer dependency version (defaults to version)'
+        description: '@pivottabledev/js dependency version (defaults to version)'
         required: false
         type: string
         default: ''
@@ -77,13 +77,15 @@ jobs:
           VERSION: ${{ steps.version.outputs.value }}
         run: npm version "$VERSION" --no-git-tag-version
 
-      - name: Bump @pivottabledev/js peer dependency
+      - name: Pin @pivottabledev/js dependency
         working-directory: projects/pivottabledev/angular
         env:
           JS_VERSION: ${{ steps.version.outputs.js_value }}
-        run: npm pkg set "peerDependencies.@pivottabledev/js=$JS_VERSION"
+        run: |
+          npm pkg delete "peerDependencies.@pivottabledev/js"
+          npm pkg set "dependencies.@pivottabledev/js=$JS_VERSION"
 
-      - name: Install dependencies (also pins @pivottabledev/js in root to the published peer)
+      - name: Install dependencies (also pins @pivottabledev/js in root to the published version)
         env:
           JS_VERSION: ${{ steps.version.outputs.js_value }}
         run: npm install "@pivottabledev/js@$JS_VERSION" --save-exact --no-audit --no-fund
