@@ -1,6 +1,6 @@
 {
   "name": "@pivottabledev/angular",
-  "version": "3.0.0-alpha.1.2",
+  "version": "1.0.0-beta.0",
   "description": "Angular wrapper for PivotTableDev",
   "keywords": [
     "angular",
@@ -20,7 +20,7 @@
   "peerDependencies": {
     "@angular/common": "^21.1.0",
     "@angular/core": "^21.1.0",
-    "@pivottabledev/js": "3.0.0-alpha.1.2"
+    "@pivottabledev/js": "1.0.0-beta.0"
   },
   "dependencies": {
     "tslib": "^2.3.0"
