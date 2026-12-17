@@ -92,14 +92,14 @@ export class PTDMain implements AfterViewInit, OnDestroy, IPTDMain {
   getSlice(): Promise<IPTDSliceOutputParams> { return this._main.getSlice(); }
   setSlice(slice: IPTDSliceInputParams): Promise<void> { return this._main.setSlice(slice); }
   getReport(): IPTDReportOutputParams { return this._main.getReport(); }
-  setReport(report: IPTDReportInputParams): void { this._main.setReport(report); }
+  setReport(report: IPTDReportInputParams): Promise<void> { return this._main.setReport(report); }
   closeFieldList(): void { this._main.closeFieldList(); }
   dispose(): void { this._main.dispose(); }
   getCell(rowIndex: number, columnIndex: number): IPTDGridCellObject { return this._main.getCell(rowIndex, columnIndex); }
   getOptions(): any { return this._main.getOptions(); }
   getSelectedCells(): IPTDGridCellObject[] { return this._main.getSelectedCells(); }
   openFieldList(): void { this._main.openFieldList(); }
-  scrollToColumn(columnIndex: number): void { this._main.scrollToColumn(columnIndex); }
-  scrollToRow(rowIndex: number): void { this._main.scrollToRow(rowIndex); }
+  scrollToColumn(columnIndex: number): Promise<void> { return this._main.scrollToColumn(columnIndex); }
+  scrollToRow(rowIndex: number): Promise<void> { return this._main.scrollToRow(rowIndex); }
   setViewType(viewType: `${PTDMainViewType}`): void { this._main.setViewType(viewType); }
 }

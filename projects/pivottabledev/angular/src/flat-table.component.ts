@@ -82,8 +82,8 @@ export class PTDFlatTable implements AfterViewInit, OnDestroy, IPTDFlatTable {
   clearSort(fieldName?: string): Promise<void> { return this._flatTable.clearSort(fieldName); }
   getCell(rowIdx: number, colIdx: number): IPTDGridCellObject { return this._flatTable.getCell(rowIdx, colIdx); }
   getReport(): IPTDReportOutputParams { return this._flatTable.getReport(); }
-  setReport(report: IPTDReportInputParams): void { this._flatTable.setReport(report); }
+  setReport(report: IPTDReportInputParams): Promise<void> { return this._flatTable.setReport(report); }
   getSelectedCells(): IPTDGridCellObject[] { return this._flatTable.getSelectedCells(); }
-  scrollToColumn(colIdx: number): void { this._flatTable.scrollToColumn(colIdx); }
-  scrollToRow(rowIdx: number): void { this._flatTable.scrollToRow(rowIdx); }
+  scrollToColumn(colIdx: number): Promise<void> { return this._flatTable.scrollToColumn(colIdx); }
+  scrollToRow(rowIdx: number): Promise<void> { return this._flatTable.scrollToRow(rowIdx); }
 }

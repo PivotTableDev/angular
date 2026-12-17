@@ -53,7 +53,7 @@ export class PTDECharts implements IPTDECharts {
   clearMemberSort(fieldName?: string): Promise<void> { return this._eCharts.clearMemberSort(fieldName); }
   getDataLimits(): IPTDChartDataLimitsOutputParams { return this._eCharts.getDataLimits(); }
   getReport(): IPTDReportOutputParams { return this._eCharts.getReport(); }
-  setReport(report: IPTDReportInputParams): void { this._eCharts.setReport(report); }
+  setReport(report: IPTDReportInputParams): Promise<void> { return this._eCharts.setReport(report); }
   getSlice(): Promise<IPTDChartSliceOutputParams> { return this._eCharts.getSlice(); }
   setSlice(slice: IPTDChartSliceInputParams): Promise<void> { return this._eCharts.setSlice(slice); }
 }

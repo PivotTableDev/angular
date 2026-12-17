@@ -88,8 +88,8 @@ export class PTDPivotTable implements AfterViewInit, OnDestroy, IPTDPivotTable {
   setSlice(slice: IPTDSliceInputParams): Promise<void> { return this._pivotTable.setSlice(slice); }
   getCell(rowIdx: number, colIdx: number): IPTDGridCellObject { return this._pivotTable.getCell(rowIdx, colIdx); }
   getReport(): IPTDReportOutputParams { return this._pivotTable.getReport(); }
-  setReport(report: IPTDReportInputParams): void { this._pivotTable.setReport(report); }
+  setReport(report: IPTDReportInputParams): Promise<void> { return this._pivotTable.setReport(report); }
   getSelectedCells(): IPTDGridCellObject[] { return this._pivotTable.getSelectedCells(); }
-  scrollToColumn(colIdx: number): void { this._pivotTable.scrollToColumn(colIdx); }
-  scrollToRow(rowIdx: number): void { this._pivotTable.scrollToRow(rowIdx); }
+  scrollToColumn(colIdx: number): Promise<void> { return this._pivotTable.scrollToColumn(colIdx); }
+  scrollToRow(rowIdx: number): Promise<void> { return this._pivotTable.scrollToRow(rowIdx); }
 }
