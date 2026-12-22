@@ -1,5 +1,5 @@
 import { Component, inject, Input, ViewContainerRef } from '@angular/core';
-import type { IPTDMain, IPTDMainOptionsInputParams, IPTDStateInputParams } from '@pivottabledev/js';
+import type { IPTDAllInOne, IPTDAllInOneOptionsInputParams, IPTDStateInputParams } from '@pivottabledev/js';
 import { PTDSsrBase } from './ptd-ssr-base.component';
 import { PTD_STATE_CONTEXT } from './state-context';
 
@@ -10,9 +10,9 @@ import { PTD_STATE_CONTEXT } from './state-context';
 })
 export class PTDMain extends PTDSsrBase {
   @Input() state: IPTDStateInputParams | undefined;
-  @Input() options: IPTDMainOptionsInputParams | undefined;
+  @Input() options: IPTDAllInOneOptionsInputParams | undefined;
 
-  public main!: IPTDMain;
+  public main!: IPTDAllInOne;
 
   private stateContext = inject(PTD_STATE_CONTEXT, { optional: true });
 

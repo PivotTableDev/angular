@@ -13,7 +13,7 @@ import '@pivottabledev/js/pivottabledev.css'
 
 //Import Toolbar component
 import { ToolbarComponent } from './toolbar/toolbar.component';
-import { PTDMainViewType, IPTDMainOptionsInputParams, IPTDStateInputParams } from '@pivottabledev/js';
+import { PTDAllInOneViewType, IPTDAllInOneOptionsInputParams, IPTDStateInputParams } from '@pivottabledev/js';
 // import { DataSourceType, F16CompositeViewType } from '@pivottabledev/js';
 
 @Component({
@@ -67,15 +67,15 @@ export class App implements AfterViewInit {
 		alert(`Value of the first cell: ${cell.value}`);
 	}
 
-	public setViewType(type: `${PTDMainViewType}`) {
-		this.composite().main.setViewType(type as PTDMainViewType);
+	public setViewType(type: `${PTDAllInOneViewType}`) {
+		this.composite().main.setViewType(type as PTDAllInOneViewType);
 	}
 
 	// Test property binding with our toolkit element
 	public disabled = true;
 
 	//#region pivottabledev composite
-	public optionsPivot: IPTDMainOptionsInputParams = {
+	public optionsPivot: IPTDAllInOneOptionsInputParams = {
 		viewType: 'pivot',
 		flatTable: {},
 		pivotTable: {}

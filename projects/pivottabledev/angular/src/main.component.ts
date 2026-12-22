@@ -1,8 +1,8 @@
 import { AfterViewInit, Component, ElementRef, inject, Input, OnDestroy } from '@angular/core';
 import {
-  Main,
-  type IPTDMain,
-  type IPTDMainOptionsInputParams,
+  AllInOne,
+  type IPTDAllInOne,
+  type IPTDAllInOneOptionsInputParams,
   type IPTDStateInputParams,
   type PTDFilterEntryInputParams,
   type PTDFilterEntryOutputParams,
@@ -17,7 +17,7 @@ import {
   PTDSortOutputParams,
   type IPTDFlatSortInputParams,
   type IPTDFlatSortOutputParams,
-  type PTDMainViewType,
+  type PTDAllInOneViewType,
   type IPTDSliceInputParams,
   type IPTDSliceOutputParams,
   type IPTDFormatTargetInputParams,
@@ -31,12 +31,12 @@ import { PTD_STATE_CONTEXT } from './state-context';
   standalone: true,
   template: '<div class="ptd-ng-wrapper" style="width:100%;height:100%;"></div>',
 })
-export class PTDMain implements AfterViewInit, OnDestroy, IPTDMain {
+export class PTDMain implements AfterViewInit, OnDestroy, IPTDAllInOne {
   @Input() state: IPTDStateInputParams | undefined;
-  @Input() options: IPTDMainOptionsInputParams | undefined;
+  @Input() options: IPTDAllInOneOptionsInputParams | undefined;
 
   protected root: HTMLElement;
-  private _main!: IPTDMain;
+  private _main!: IPTDAllInOne;
   private stateContext = inject(PTD_STATE_CONTEXT, { optional: true });
 
   constructor(el: ElementRef) {
@@ -46,7 +46,7 @@ export class PTDMain implements AfterViewInit, OnDestroy, IPTDMain {
   ngAfterViewInit() {
     const container = this.root.getElementsByClassName('ptd-ng-wrapper')[0] as HTMLElement;
     const state = this.state ?? this.stateContext?.state;
-    this._main = Main(container, { state, options: this.options });
+    this._main = AllInOne(container, { state, options: this.options });
   }
 
   ngOnDestroy() {
@@ -101,5 +101,5 @@ export class PTDMain implements AfterViewInit, OnDestroy, IPTDMain {
   openFieldList(): void { this._main.openFieldList(); }
   scrollToColumn(columnIndex: number): Promise<void> { return this._main.scrollToColumn(columnIndex); }
   scrollToRow(rowIndex: number): Promise<void> { return this._main.scrollToRow(rowIndex); }
-  setViewType(viewType: `${PTDMainViewType}`): void { this._main.setViewType(viewType); }
+  setViewType(viewType: `${PTDAllInOneViewType}`): void { this._main.setViewType(viewType); }
 }
