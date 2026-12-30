@@ -88,7 +88,6 @@ jobs:
       - name: Install dependencies (also pins @pivottabledev/js in root to the published version)
         env:
           JS_VERSION: ${{ steps.version.outputs.js_value }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_READ_TOKEN }}
         run: npm install "@pivottabledev/js@$JS_VERSION" --save-exact --no-audit --no-fund
 
       - name: Build
